@@ -1,0 +1,1195 @@
+{
+  "referenceNodes": {
+    "P_UNSRI": {
+      "coord": [
+        104.7322,
+        -2.9885
+      ],
+      "landmark": "UNSRI Bukit Besar (Jl. Srijaya Negara)"
+    },
+    "P_PADANG_SELASA": {
+      "coord": [
+        104.7346,
+        -2.9856
+      ],
+      "landmark": "Simpang Padang Selasa"
+    },
+    "P_BUKIT_BESAR": {
+      "coord": [
+        104.7376,
+        -2.9826
+      ],
+      "landmark": "Simpang Bukit Besar"
+    },
+    "P_DEMANG_SELATAN": {
+      "coord": [
+        104.7361,
+        -2.9793
+      ],
+      "landmark": "Simpang Demang Lebar Daun Selatan"
+    },
+    "P_DEMANG_PAKJO": {
+      "coord": [
+        104.733,
+        -2.9744
+      ],
+      "landmark": "Simpang Demang - Pakjo"
+    },
+    "P_DEMANG_ANGK45": {
+      "coord": [
+        104.7357,
+        -2.9698
+      ],
+      "landmark": "Simpang Demang - Angkatan 45"
+    },
+    "P_SIMPANG_POLDA": {
+      "coord": [
+        104.7399,
+        -2.9633
+      ],
+      "landmark": "Simpang Polda Sumsel"
+    },
+    "P_BUMI_SRIWIJAYA": {
+      "coord": [
+        104.7406,
+        -2.9804
+      ],
+      "landmark": "Simpang Bumi Sriwijaya"
+    },
+    "P_KI_RANGGO_JAKSA": {
+      "coord": [
+        104.7435,
+        -2.9825
+      ],
+      "landmark": "Simpang Jl. Ki Ranggo Wirosantiko"
+    },
+    "P_KAMPUS_POM9": {
+      "coord": [
+        104.7429,
+        -2.9783
+      ],
+      "landmark": "Simpang Kampus / POM IX"
+    },
+    "P_DPRD_ANGK45": {
+      "coord": [
+        104.7408,
+        -2.9745
+      ],
+      "landmark": "Simpang DPRD Sumsel"
+    },
+    "P_RIVAI_SUDIRMAN": {
+      "coord": [
+        104.7478,
+        -2.9788
+      ],
+      "landmark": "Simpang Kapten A. Rivai - Sudirman"
+    },
+    "P_CHARITAS": {
+      "coord": [
+        104.7496,
+        -2.9775
+      ],
+      "landmark": "Simpang RS Charitas"
+    },
+    "P_SUDIRMAN_SEKIP": {
+      "coord": [
+        104.7487,
+        -2.9734
+      ],
+      "landmark": "Koridor Sudirman Sekip"
+    },
+    "P_MAYOR_RUSLAN_SUD": {
+      "coord": [
+        104.7482,
+        -2.9698
+      ],
+      "landmark": "Simpang Mayor Ruslan - Sudirman"
+    },
+    "P_RSMH": {
+      "coord": [
+        104.7474,
+        -2.9665
+      ],
+      "landmark": "RSUP Dr. Mohammad Hoesin (RSMH)"
+    },
+    "P_KM35_BARLIAN": {
+      "coord": [
+        104.7438,
+        -2.9647
+      ],
+      "landmark": "Simpang Km 3,5 / Kol. H. Barlian"
+    },
+    "P_RUSLAN_BANGAU": {
+      "coord": [
+        104.7534,
+        -2.9704
+      ],
+      "landmark": "Simpang Mayor Ruslan - Bangau"
+    },
+    "P_VETERAN_RUSLAN": {
+      "coord": [
+        104.7556,
+        -2.9729
+      ],
+      "landmark": "Simpang Veteran - Mayor Ruslan"
+    },
+    "P_VETERAN_DEMPO": {
+      "coord": [
+        104.7537,
+        -2.9793
+      ],
+      "landmark": "Simpang Veteran - Dempo Luar"
+    },
+    "P_CINDE_SUDIRMAN": {
+      "coord": [
+        104.7518,
+        -2.9823
+      ],
+      "landmark": "Simpang Pasar Cinde"
+    },
+    "P_AIR_MANCUR": {
+      "coord": [
+        104.7576,
+        -2.9883
+      ],
+      "landmark": "Bundaran Air Mancur"
+    },
+    "P_MERDEKA_TASIK": {
+      "coord": [
+        104.7511,
+        -2.9895
+      ],
+      "landmark": "Simpang Kantor Walikota / Merdeka"
+    },
+    "P_KAMBANG_IWAK": {
+      "coord": [
+        104.7458,
+        -2.9873
+      ],
+      "landmark": "Simpang Kambang Iwak"
+    }
+  },
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220101",
+        "name": "Jl. Srijaya Negara",
+        "highway": "secondary",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7322,
+            -2.9885
+          ],
+          [
+            104.7331,
+            -2.9874
+          ],
+          [
+            104.7339,
+            -2.9865
+          ],
+          [
+            104.7346,
+            -2.9856
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220102",
+        "name": "Jl. Srijaya Negara",
+        "highway": "secondary",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7346,
+            -2.9856
+          ],
+          [
+            104.7357,
+            -2.9845
+          ],
+          [
+            104.7368,
+            -2.9835
+          ],
+          [
+            104.7376,
+            -2.9826
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220103",
+        "name": "Jl. Jaksa Agung R. Suprapto",
+        "highway": "primary",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7376,
+            -2.9826
+          ],
+          [
+            104.737,
+            -2.9814
+          ],
+          [
+            104.7365,
+            -2.9803
+          ],
+          [
+            104.7361,
+            -2.9793
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220104",
+        "name": "Jl. Jaksa Agung R. Suprapto",
+        "highway": "primary",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7376,
+            -2.9826
+          ],
+          [
+            104.7388,
+            -2.9818
+          ],
+          [
+            104.7398,
+            -2.9811
+          ],
+          [
+            104.7406,
+            -2.9804
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220105",
+        "name": "Jl. Jaksa Agung R. Suprapto",
+        "highway": "primary",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7406,
+            -2.9804
+          ],
+          [
+            104.7418,
+            -2.9812
+          ],
+          [
+            104.7427,
+            -2.9819
+          ],
+          [
+            104.7435,
+            -2.9825
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220106",
+        "name": "Jl. Demang Lebar Daun",
+        "highway": "trunk",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7361,
+            -2.9793
+          ],
+          [
+            104.7348,
+            -2.9776
+          ],
+          [
+            104.7337,
+            -2.9759
+          ],
+          [
+            104.733,
+            -2.9744
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220107",
+        "name": "Jl. Demang Lebar Daun",
+        "highway": "trunk",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.733,
+            -2.9744
+          ],
+          [
+            104.7336,
+            -2.9728
+          ],
+          [
+            104.7346,
+            -2.9712
+          ],
+          [
+            104.7357,
+            -2.9698
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220108",
+        "name": "Jl. Demang Lebar Daun",
+        "highway": "trunk",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7357,
+            -2.9698
+          ],
+          [
+            104.7371,
+            -2.9676
+          ],
+          [
+            104.7385,
+            -2.9654
+          ],
+          [
+            104.7399,
+            -2.9633
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220109",
+        "name": "Jl. Angkatan 45",
+        "highway": "secondary",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7357,
+            -2.9698
+          ],
+          [
+            104.7376,
+            -2.9715
+          ],
+          [
+            104.7393,
+            -2.9731
+          ],
+          [
+            104.7408,
+            -2.9745
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220110",
+        "name": "Jl. Bumi Sriwijaya",
+        "highway": "tertiary",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7406,
+            -2.9804
+          ],
+          [
+            104.7415,
+            -2.9796
+          ],
+          [
+            104.7423,
+            -2.9789
+          ],
+          [
+            104.7429,
+            -2.9783
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220111",
+        "name": "Jl. POM IX",
+        "highway": "secondary",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7429,
+            -2.9783
+          ],
+          [
+            104.7422,
+            -2.9769
+          ],
+          [
+            104.7415,
+            -2.9757
+          ],
+          [
+            104.7408,
+            -2.9745
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220112",
+        "name": "Jl. Kolonel H. Barlian",
+        "highway": "trunk",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7399,
+            -2.9633
+          ],
+          [
+            104.7414,
+            -2.9638
+          ],
+          [
+            104.7426,
+            -2.9643
+          ],
+          [
+            104.7438,
+            -2.9647
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220113",
+        "name": "Jl. Jenderal Sudirman",
+        "highway": "trunk",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7438,
+            -2.9647
+          ],
+          [
+            104.7453,
+            -2.9654
+          ],
+          [
+            104.7465,
+            -2.966
+          ],
+          [
+            104.7474,
+            -2.9665
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220114",
+        "name": "Jl. Jenderal Sudirman",
+        "highway": "trunk",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7474,
+            -2.9665
+          ],
+          [
+            104.7477,
+            -2.9677
+          ],
+          [
+            104.748,
+            -2.9688
+          ],
+          [
+            104.7482,
+            -2.9698
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220115",
+        "name": "Jl. Jenderal Sudirman",
+        "highway": "trunk",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7482,
+            -2.9698
+          ],
+          [
+            104.7484,
+            -2.9711
+          ],
+          [
+            104.7486,
+            -2.9723
+          ],
+          [
+            104.7487,
+            -2.9734
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220116",
+        "name": "Jl. Jenderal Sudirman",
+        "highway": "trunk",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7487,
+            -2.9734
+          ],
+          [
+            104.749,
+            -2.9749
+          ],
+          [
+            104.7493,
+            -2.9762
+          ],
+          [
+            104.7496,
+            -2.9775
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220117",
+        "name": "Jl. Mayor Ruslan",
+        "highway": "secondary",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7482,
+            -2.9698
+          ],
+          [
+            104.7501,
+            -2.97
+          ],
+          [
+            104.7518,
+            -2.9702
+          ],
+          [
+            104.7534,
+            -2.9704
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220118",
+        "name": "Jl. Mayor Ruslan",
+        "highway": "secondary",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7534,
+            -2.9704
+          ],
+          [
+            104.7543,
+            -2.9712
+          ],
+          [
+            104.755,
+            -2.9721
+          ],
+          [
+            104.7556,
+            -2.9729
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220119",
+        "name": "Jl. Dempo Luar",
+        "highway": "tertiary",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7537,
+            -2.9793
+          ],
+          [
+            104.753,
+            -2.9804
+          ],
+          [
+            104.7524,
+            -2.9814
+          ],
+          [
+            104.7518,
+            -2.9823
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220120",
+        "name": "Jl. Ki Ranggo Wirosantiko",
+        "highway": "tertiary",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7435,
+            -2.9825
+          ],
+          [
+            104.7443,
+            -2.9842
+          ],
+          [
+            104.7451,
+            -2.9858
+          ],
+          [
+            104.7458,
+            -2.9873
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220121",
+        "name": "Jl. Tasik",
+        "highway": "tertiary",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7458,
+            -2.9873
+          ],
+          [
+            104.7477,
+            -2.9883
+          ],
+          [
+            104.7495,
+            -2.989
+          ],
+          [
+            104.7511,
+            -2.9895
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220122",
+        "name": "Jl. Jenderal Sudirman",
+        "highway": "trunk",
+        "oneway": "no"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7496,
+            -2.9775
+          ],
+          [
+            104.7489,
+            -2.978
+          ],
+          [
+            104.7483,
+            -2.9784
+          ],
+          [
+            104.7478,
+            -2.9788
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220201",
+        "name": "Jl. Kapten A. Rivai",
+        "highway": "primary",
+        "oneway": "yes"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7408,
+            -2.9745
+          ],
+          [
+            104.7415,
+            -2.976
+          ],
+          [
+            104.7422,
+            -2.9772
+          ],
+          [
+            104.7429,
+            -2.9783
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220202",
+        "name": "Jl. Kapten A. Rivai",
+        "highway": "primary",
+        "oneway": "yes"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7429,
+            -2.9783
+          ],
+          [
+            104.7446,
+            -2.9785
+          ],
+          [
+            104.7463,
+            -2.9787
+          ],
+          [
+            104.7478,
+            -2.9788
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220203",
+        "name": "Jl. Jenderal Sudirman",
+        "highway": "trunk",
+        "oneway": "yes"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7478,
+            -2.9788
+          ],
+          [
+            104.7492,
+            -2.9801
+          ],
+          [
+            104.7506,
+            -2.9813
+          ],
+          [
+            104.7518,
+            -2.9823
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220204",
+        "name": "Jl. Jenderal Sudirman",
+        "highway": "trunk",
+        "oneway": "yes"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7518,
+            -2.9823
+          ],
+          [
+            104.7538,
+            -2.9844
+          ],
+          [
+            104.7558,
+            -2.9865
+          ],
+          [
+            104.7576,
+            -2.9883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220205",
+        "name": "Jl. Merdeka",
+        "highway": "primary",
+        "oneway": "yes"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7576,
+            -2.9883
+          ],
+          [
+            104.7553,
+            -2.9889
+          ],
+          [
+            104.7531,
+            -2.9893
+          ],
+          [
+            104.7511,
+            -2.9895
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220206",
+        "name": "Jl. Merdeka",
+        "highway": "primary",
+        "oneway": "yes"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7511,
+            -2.9895
+          ],
+          [
+            104.7484,
+            -2.9868
+          ],
+          [
+            104.7458,
+            -2.9846
+          ],
+          [
+            104.7435,
+            -2.9825
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220207",
+        "name": "Jl. Veteran",
+        "highway": "primary",
+        "oneway": "yes"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7496,
+            -2.9775
+          ],
+          [
+            104.7511,
+            -2.9782
+          ],
+          [
+            104.7525,
+            -2.9788
+          ],
+          [
+            104.7537,
+            -2.9793
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220208",
+        "name": "Jl. Veteran",
+        "highway": "primary",
+        "oneway": "yes"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7537,
+            -2.9793
+          ],
+          [
+            104.7544,
+            -2.9771
+          ],
+          [
+            104.7551,
+            -2.9749
+          ],
+          [
+            104.7556,
+            -2.9729
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220209",
+        "name": "Jl. R. Sukamto (Koridor Utara)",
+        "highway": "primary",
+        "oneway": "yes"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7556,
+            -2.9729
+          ],
+          [
+            104.7516,
+            -2.9696
+          ],
+          [
+            104.7476,
+            -2.9668
+          ],
+          [
+            104.7438,
+            -2.9647
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220210",
+        "name": "Jl. Bangau",
+        "highway": "tertiary",
+        "oneway": "yes"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7534,
+            -2.9704
+          ],
+          [
+            104.7517,
+            -2.9716
+          ],
+          [
+            104.7501,
+            -2.9726
+          ],
+          [
+            104.7487,
+            -2.9734
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220211",
+        "name": "Jl. Angkatan 45 Selatan",
+        "highway": "secondary",
+        "oneway": "yes"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7361,
+            -2.9793
+          ],
+          [
+            104.7378,
+            -2.9776
+          ],
+          [
+            104.7394,
+            -2.9759
+          ],
+          [
+            104.7408,
+            -2.9745
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122220212",
+        "name": "Jl. Padang Selasa",
+        "highway": "tertiary",
+        "oneway": "yes"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.7346,
+            -2.9856
+          ],
+          [
+            104.7339,
+            -2.9818
+          ],
+          [
+            104.7333,
+            -2.978
+          ],
+          [
+            104.733,
+            -2.9744
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rute Palembang — Graf Dijkstra</title>
+
+  <!-- Editorial and technical typefaces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tailwind.generated.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body class="app-body antialiased">
+
+  <!-- Main App Shell -->
+  <div id="appShell" class="flex flex-col lg:flex-row h-screen w-screen overflow-hidden relative">
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden flex items-center justify-between px-4 py-3 bg-[#111827] border-b border-slate-800 z-30 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="truncate">
+          <h1 class="font-display text-xl text-slate-50 truncate">Rute Palembang</h1>
+          <p id="mobileHeaderMeta" class="text-[11px] font-mono text-slate-400 truncate">FATHIR AR RABBANI | 09021382530135</p>
+        </div>
+      </div>
+      <button id="mobileDrawerToggle" type="button" aria-controls="sidebarPanel" aria-expanded="true" class="ml-2 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-sky-400 flex items-center gap-1.5 shrink-0 transition">
+        <span id="mobileDrawerToggleText">Tutup Panel</span>
+        <svg id="mobileDrawerIcon" class="w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Left Sidebar: Analisis & Simulator Dijkstra -->
+    <aside id="sidebarPanel" class="w-full min-w-0 lg:w-[430px] xl:w-[450px] bg-[#111827] border-b lg:border-b-0 lg:border-r border-slate-800/90 flex flex-col z-20 shrink-0 transition-all duration-300 max-h-[56vh] lg:max-h-screen overflow-hidden">
+
+      <!-- Desktop Sidebar Header -->
+      <div class="hidden lg:flex items-start justify-between px-5 pt-5 pb-4 border-b border-slate-800/80 bg-[#0b1120]/40 shrink-0">
+        <div class="space-y-1">
+          <p class="text-[10px] uppercase tracking-[0.18em] text-slate-500">UNSRI Palembang → RSUP dr. Mohammad Hoesin</p>
+          <h1 class="font-display text-3xl font-medium tracking-tight text-slate-50">Pencarian Rute terpendek (Djikstra)</h1>
+          <p id="desktopHeaderMeta" class="text-xs font-mono text-slate-400 mt-1">FATHIR AR RABBANI | 09021382530135</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="grid grid-cols-4 gap-1 p-2 bg-[#0b1120]/80 border-b border-slate-800 shrink-0" role="tablist" aria-label="Bagian aplikasi">
+        <button id="tabRouteButton" type="button" role="tab" aria-selected="true" aria-controls="tab-route" data-tab="route" class="tab-btn active-tab flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-1.5 px-1 sm:py-2 sm:px-2 rounded-lg text-[10px] sm:text-xs font-semibold transition bg-slate-800 text-emerald-400 border border-slate-700/80 shadow-sm">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+          </svg>
+          <span>Rute Terpendek</span>
+        </button>
+
+        <button id="tabTopologyButton" type="button" role="tab" aria-selected="false" aria-controls="tab-topology" data-tab="topology" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-1.5 px-1 sm:py-2 sm:px-2 rounded-lg text-[10px] sm:text-xs font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border border-transparent">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="5" r="2.5"></circle>
+            <circle cx="5" cy="19" r="2.5"></circle>
+            <circle cx="19" cy="19" r="2.5"></circle>
+            <path stroke-linecap="round" d="M10.5 7.2L6.5 16.8M13.5 7.2l4 9.6M7.5 19h9" />
+          </svg>
+          <span>Topologi Graf</span>
+        </button>
+
+        <button id="tabAdjacencyButton" type="button" role="tab" aria-selected="false" aria-controls="tab-adjacency" data-tab="adjacency" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-1.5 px-1 sm:py-2 sm:px-2 rounded-lg text-[10px] sm:text-xs font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border border-transparent">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5h4v4H5zM15 15h4v4h-4zM15 3h4v4h-4zM9 7h3a3 3 0 013 3v5M9 7v7a3 3 0 003 3h3" />
+          </svg>
+          <span>Adjacency</span>
+        </button>
+
+        <button id="tabIterationsButton" type="button" role="tab" aria-selected="false" aria-controls="tab-iterations" data-tab="iterations" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-1.5 px-1 sm:py-2 sm:px-2 rounded-lg text-[10px] sm:text-xs font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border border-transparent">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+          </svg>
+          <span>Iterasi Dijkstra</span>
+        </button>
+      </nav>
+
+      <!-- Tab Content Container -->
+      <div id="tabContentContainer" class="flex-1 min-h-0 overflow-y-auto p-4 space-y-4">
+
+        <!-- ============================================================== -->
+        <!-- TAB 1: RUTE TERPENDEK DIJKSTRA                                 -->
+        <!-- ============================================================== -->
+        <section id="tab-route" class="tab-panel space-y-4" role="tabpanel" aria-labelledby="tabRouteButton">
+
+          <!-- Origin & Destination Selector Card -->
+          <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Simulator Titik Awal & Tujuan</span>
+              <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">Haversine (km)</span>
+            </div>
+
+            <!-- Start Node Select -->
+            <div class="space-y-1">
+              <label for="startNodeSelect" class="flex items-center gap-1.5 text-xs font-medium text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Simpul Awal (Start)
+              </label>
+              <select id="startNodeSelect" class="w-full bg-[#111827] border border-slate-700/90 hover:border-emerald-500/50 focus:border-emerald-400 focus:outline-none rounded-lg px-3 py-2 text-xs text-slate-100 font-medium transition">
+              </select>
+            </div>
+
+            <!-- Goal Node Select -->
+            <div class="space-y-1">
+              <label for="goalNodeSelect" class="flex items-center gap-1.5 text-xs font-medium text-amber-400">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                Simpul Tujuan (Goal)
+              </label>
+              <select id="goalNodeSelect" class="w-full bg-[#111827] border border-slate-700/90 hover:border-amber-500/50 focus:border-amber-400 focus:outline-none rounded-lg px-3 py-2 text-xs text-slate-100 font-medium transition">
+              </select>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button id="swapNodesBtn" type="button" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-xs font-medium text-sky-300 transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                </svg>
+                Tukar Arah
+              </button>
+              <button id="resetDefaultRouteBtn" type="button" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-xs font-medium text-slate-200 transition">
+                <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Reset UNSRI → RSMH
+              </button>
+            </div>
+          </div>
+
+          <!-- Metric Cards (3 Cards) -->
+          <div id="routeMetrics" class="grid grid-cols-3 gap-2.5">
+            <div class="bg-[#0b1120] border border-emerald-500/30 rounded-xl p-3">
+              <p class="text-[11px] text-slate-400 font-medium">Total Jarak Rute</p>
+              <p id="metricTotalKm" class="text-sm font-bold font-mono text-emerald-400 mt-1">0,00 km</p>
+            </div>
+
+            <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3">
+              <p class="text-[11px] text-slate-400 font-medium">Segmen Graf</p>
+              <p id="metricSegmentCount" class="text-sm font-bold font-mono text-sky-400 mt-1">0</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">sisi dilalui</p>
+            </div>
+
+            <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3">
+              <p class="text-[11px] text-slate-400 font-medium">Dieksplorasi</p>
+              <p id="metricVisitedCount" class="text-sm font-bold font-mono text-indigo-400 mt-1">0</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">simpul dikunjungi</p>
+            </div>
+          </div>
+
+          <!-- Shortest Route and Two Alternatives -->
+          <div id="routeChoicesBox" class="bg-[#0b1120] border border-slate-800 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Pilihan Jalur</span>
+              <span id="routeChoicesCount" class="text-[11px] font-mono text-slate-400">0 pilihan</span>
+            </div>
+            <div id="routeChoicesContainer" class="space-y-2"></div>
+            <p id="routeChoicesNote" class="hidden text-[10px] text-slate-500 leading-relaxed"></p>
+          </div>
+
+          <!-- Unreachable Warning Banner (Amber, Never Red) -->
+          <div id="routeUnreachableBanner" class="hidden bg-amber-500/10 border border-amber-500/35 rounded-xl p-3 text-xs text-amber-200 space-y-1">
+            <div class="font-semibold text-amber-300 flex items-center gap-1.5">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              Jalur Berarah Tidak Ditemukan
+            </div>
+            <p class="text-amber-200/85 leading-relaxed">Tidak ada rute. Periksa arah jalan dan konektivitas graf.</p>
+          </div>
+
+          <!-- Condensed Road Sequence Summary -->
+          <div id="condensedRoadBox" class="bg-[#0b1120] border border-slate-800 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Ringkasan Koridor Jalan</span>
+              <span id="condensedRoadCount" class="text-[11px] font-mono text-slate-400">0 ruas</span>
+            </div>
+            <div id="condensedRoadList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Step-by-Step Route Segments List -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between px-0.5">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Langkah Rute per Segmen</h2>
+              <span class="text-[11px] text-slate-500">Klik segmen untuk sorot</span>
+            </div>
+            <div id="routeStepsContainer" class="space-y-2"></div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- TAB 2: TOPOLOGI GRAF                                           -->
+        <!-- ============================================================== -->
+        <section id="tab-topology" class="tab-panel hidden space-y-4" role="tabpanel" aria-labelledby="tabTopologyButton">
+
+          <!-- Topology Summary Metrics -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3">
+              <span class="text-[11px] text-slate-400">Total Simpul (Vertices)</span>
+              <p id="topoVertices" class="text-lg font-bold font-mono text-slate-50 mt-0.5">0</p>
+              <span class="text-[11px] text-slate-500">titik persimpangan/ujung</span>
+            </div>
+
+            <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3">
+              <span class="text-[11px] text-slate-400">Total Sisi Berarah (Edges)</span>
+              <p id="topoEdges" class="text-lg font-bold font-mono text-sky-400 mt-0.5">0</p>
+              <p id="topoEdgeBreakdown" class="text-[11px] font-mono text-slate-400 mt-0.5">0 satu arah · 0 dua arah</p>
+            </div>
+
+            <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3">
+              <span class="text-[11px] text-slate-400">Total Panjang Jaringan</span>
+              <p id="topoTotalLength" class="text-lg font-bold font-mono text-emerald-400 mt-0.5">0,00 km</p>
+              <span class="text-[11px] text-slate-500">jumlah bobot sisi</span>
+            </div>
+
+            <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3">
+              <span class="text-[11px] text-slate-400">Rata-rata Panjang Sisi</span>
+              <p id="topoAvgLength" class="text-lg font-bold font-mono text-indigo-400 mt-0.5">0,00 km</p>
+            </div>
+          </div>
+
+          <!-- Connected Components Card -->
+          <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3.5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold text-slate-200">Komponen Terhubung</p>
+              <p id="topoWccDetail" class="text-[11px] text-slate-400 mt-0.5">Komponen utama mencakup 24 simpul</p>
+            </div>
+            <div class="text-right">
+              <span id="topoWccCount" class="inline-flex items-center px-2.5 py-1 rounded-lg font-mono text-sm font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">1</span>
+            </div>
+          </div>
+
+          <!-- Top 5 Busiest Intersection Nodes -->
+          <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">5 Simpul Persimpangan Tersibuk</h3>
+              <span class="text-[11px] font-mono text-slate-500">Derajat masuk + keluar</span>
+            </div>
+            <div id="topHubsList" class="space-y-2"></div>
+          </div>
+
+          <!-- Search Node by ID or Road Name -->
+          <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+            <label for="nodeSearchInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Pencarian Simpul Graf</label>
+            <div class="relative">
+              <input id="nodeSearchInput" type="text" placeholder="Cari simpul atau jalan..." class="w-full bg-[#111827] border border-slate-700 focus:border-sky-400 focus:outline-none rounded-lg pl-9 pr-3 py-2 text-xs text-slate-100 placeholder-slate-500 transition" />
+              <svg class="w-4 h-4 text-slate-500 absolute left-3 top-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+              </svg>
+            </div>
+            <div id="nodeSearchResults" class="space-y-1.5 max-h-60 overflow-y-auto pr-0.5"></div>
+          </div>
+        </section>
+
+        <section id="tab-adjacency" class="tab-panel hidden space-y-4" role="tabpanel" aria-labelledby="tabAdjacencyButton">
+          <div class="bg-[#0b1120] border border-sky-500/30 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-300">Adjacency List</h2>
+              <span id="adjacencyEdgeCount" class="text-[11px] font-mono text-slate-400">0 sisi berarah</span>
+            </div>
+            <label for="adjacencySearchInput" class="sr-only">Cari simpul atau ruas jalan</label>
+            <input id="adjacencySearchInput" type="search" placeholder="Cari simpul atau nama jalan..." class="w-full bg-[#111827] border border-slate-700 focus:border-sky-400 focus:outline-none rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 transition" />
+          </div>
+          <div id="adjacencyListContainer" class="space-y-2" aria-live="polite"></div>
+        </section>
+
+        <section id="tab-iterations" class="tab-panel hidden space-y-4" role="tabpanel" aria-labelledby="tabIterationsButton">
+          <div class="bg-[#0b1120] border border-indigo-500/30 rounded-xl p-3.5 space-y-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Iterasi Algoritma Dijkstra</h2>
+            <p id="dijkstraIterationSummary" class="text-[11px] text-slate-300 leading-relaxed">Jejak pencarian rute terpendek akan muncul di sini.</p>
+          </div>
+          <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Urutan Pemrosesan Simpul</span>
+              <span id="dijkstraIterationCount" class="text-[11px] font-mono text-slate-400">0 iterasi</span>
+            </div>
+            <div id="dijkstraIterationsContainer" class="space-y-2"></div>
+          </div>
+        </section>
+
+        <!-- Legacy import/export controls remain available to existing handlers, without a navigation tab. -->
+        <section id="tab-io" class="tab-panel hidden space-y-4">
+
+          <!-- Drag & Drop Upload Box -->
+          <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3.5 space-y-3">
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Impor Data GeoJSON</h3>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                Mendukung unggah <code class="font-mono text-sky-400">topologi_graf.geojson</code> dan/atau <code class="font-mono text-emerald-400">rute_terpendek.geojson</code> hasil skrip Python, maupun file <code class="font-mono text-indigo-400">.geojson</code> jaringan jalan.
+              </p>
+            </div>
+
+            <div id="dropZone" class="border-2 border-dashed border-slate-700 hover:border-sky-400/70 bg-[#111827]/70 hover:bg-sky-500/5 rounded-xl p-5 text-center cursor-pointer transition group">
+              <input id="geojsonFileInput" type="file" accept=".geojson,.json,application/geo+json,application/json" multiple class="hidden" />
+              <div class="w-10 h-10 rounded-full bg-slate-800 group-hover:bg-sky-500/15 border border-slate-700 group-hover:border-sky-500/30 flex items-center justify-center mx-auto mb-2.5 transition">
+                <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+              </div>
+              <p class="text-xs font-semibold text-slate-200">Seret & lepas file GeoJSON di sini</p>
+              <p class="text-[11px] text-slate-400 mt-1">atau <span class="text-sky-400 underline">pilih satu atau beberapa file</span> dari perangkat</p>
+            </div>
+
+            <!-- Import Log Status -->
+            <div id="importStatusBox" class="hidden rounded-lg p-3 text-xs border bg-sky-500/10 border-sky-500/30 text-sky-200 space-y-1">
+              <p id="importStatusTitle" class="font-semibold text-sky-300"></p>
+              <p id="importStatusDetail" class="text-[11px] text-slate-300 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Export Active GeoJSON Card -->
+          <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3.5 space-y-3">
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Ekspor GeoJSON Aktif</h3>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                Unduh graf topologi atau hasil rute terpendek Dijkstra yang sedang aktif untuk dibuka kembali di QGIS, geojson.io, atau skrip Python.
+              </p>
+            </div>
+
+            <div class="space-y-2">
+              <button id="exportTopologyBtn" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-xs font-semibold text-sky-300 transition">
+                <span class="flex items-center gap-2">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  Unduh topologi_graf.geojson
+                </span>
+                <span id="exportTopoBadge" class="font-mono text-[11px] text-sky-200/80">24 simpul · 56 sisi</span>
+              </button>
+
+              <button id="exportRouteBtn" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-xs font-semibold text-emerald-300 transition">
+                <span class="flex items-center gap-2">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  Unduh rute_terpilih.geojson
+                </span>
+                <span id="exportRouteBadge" class="font-mono text-[11px] text-emerald-200/80">0,00 km</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Restore Built-in Palembang Dataset -->
+          <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold text-slate-200">Dataset Bawaan Palembang</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Koridor UNSRI Bukit Besar → RSUP Dr. Mohammad Hoesin</p>
+            </div>
+            <button id="restoreBuiltinBtn" type="button" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-amber-300 shrink-0 transition">
+              Muat Ulang
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </aside>
+
+    <!-- Right Area: Pure Interactive SVG Graph Canvas (Zero Leaflet / Zero OSM) -->
+    <main id="canvasContainer" class="flex-1 relative h-full w-full min-w-0 min-h-0 bg-[#0b0f19] overflow-hidden">
+
+      <!-- Interactive SVG Graph Canvas -->
+      <svg id="graphSvg" class="w-full h-full block cursor-grab" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Subtle graph-paper pattern -->
+          <pattern id="blueprintDotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#d9d8cf" />
+          </pattern>
+          <pattern id="blueprintMajorGrid" width="140" height="140" patternUnits="userSpaceOnUse">
+            <rect width="140" height="140" fill="url(#blueprintDotGrid)" />
+            <path d="M 140 0 L 0 0 0 140" fill="none" stroke="#d9d8cf" stroke-opacity="0.55" stroke-width="0.8" />
+          </pattern>
+
+          <!-- Directional Arrow Markers -->
+          <!-- One-way edge -->
+          <marker id="arrow-oneway" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+            <path d="M 1.5 2 L 11 6 L 1.5 10 L 4 6 Z" fill="#65736a" />
+          </marker>
+
+          <!-- Two-way edge -->
+          <marker id="arrow-twoway" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1.5 2.3 L 11 6 L 1.5 9.7 L 3.8 6 Z" fill="#a3a89f" />
+          </marker>
+
+          <!-- Shortest path -->
+          <marker id="arrow-route" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M 1 1.8 L 11.2 6 L 1 10.2 L 3.8 6 Z" fill="#b64d38" />
+          </marker>
+
+          <!-- Highlighted segment -->
+          <marker id="arrow-highlight" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+            <path d="M 1 1.8 L 11.2 6 L 1 10.2 L 3.8 6 Z" fill="#8d3526" />
+          </marker>
+        </defs>
+
+        <!-- Infinite Blueprint Background Grid -->
+        <rect id="gridBackdrop" x="-10000" y="-10000" width="20000" height="20000" fill="url(#blueprintMajorGrid)" />
+
+        <!-- Pan & Zoom Viewport Group -->
+        <g id="viewportGroup">
+          <g id="edgeLayer"></g>
+          <g id="routeLayer"></g>
+          <g id="highlightLayer"></g>
+          <g id="weightBadgeLayer"></g>
+          <g id="nodeLayer"></g>
+          <g id="nodeLabelLayer"></g>
+        </g>
+      </svg>
+
+      <!-- Top-Left Floating Graph Layout & Display Bar -->
+      <div id="graphToolbar" class="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-2 max-w-[calc(100vw-24px)] lg:max-w-[calc(100%-290px)]">
+        <!-- Layout Switcher Segmented Control -->
+        <div class="inline-flex items-center p-1 rounded-xl bg-[#111827]/95 backdrop-blur-md border border-slate-800 shadow-xl">
+          <button id="layoutCoordBtn" type="button" aria-label="Tampilkan topologi berdasarkan koordinat" title="Topologi Koordinat" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/35 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="5" cy="19" r="2.5"></circle>
+              <circle cx="12" cy="11" r="2.5"></circle>
+              <circle cx="19" cy="5" r="2.5"></circle>
+              <path stroke-linecap="round" d="M7 17.2L10.3 13M13.8 9.2L17.2 6.6" />
+            </svg>
+            <span>Topologi Koordinat</span>
+          </button>
+
+          <button id="layoutForceBtn" type="button" aria-label="Tampilkan graf alternatif" title="Graf Alternatif" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="2.5"></circle>
+              <circle cx="5" cy="6" r="2"></circle>
+              <circle cx="19" cy="6" r="2"></circle>
+              <circle cx="5" cy="18" r="2"></circle>
+              <circle cx="19" cy="18" r="2"></circle>
+              <path stroke-linecap="round" d="M6.8 7.5L10.2 10.4M17.2 7.5L13.8 10.4M6.8 16.5L10.2 13.6M17.2 16.5L13.8 13.6" />
+            </svg>
+            <span>Graf Alternatif</span>
+          </button>
+        </div>
+
+        <!-- Node ID Toggle & Permanent Weight Indicator -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111827]/95 backdrop-blur-md border border-slate-800 shadow-xl text-xs">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200 font-medium">
+            <input id="toggleNodeIdsCheck" type="checkbox" checked class="accent-sky-400 w-3.5 h-3.5 rounded cursor-pointer" />
+            <span>Huruf Simpul</span>
+          </label>
+          <span class="text-slate-700">|</span>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Bobot Kilometer Permanen
+          </span>
+        </div>
+      </div>
+
+      <!-- Top-Right Floating Legend & Interaction Guide Card -->
+      <div id="graphLegendPanel" class="absolute top-3 right-3 z-20 w-64 max-w-[calc(100vw-24px)] bg-[#111827]/95 backdrop-blur-md border border-slate-800 rounded-xl shadow-2xl overflow-hidden">
+        <button id="legendPanelToggle" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-slate-100 hover:bg-slate-800/60 transition">
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" d="M12 8h.01M11 12h1v4h1" />
+            </svg>
+            Legenda Graf & Kontrol
+          </span>
+          <svg id="legendPanelChevron" class="w-4 h-4 text-slate-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div id="legendPanelBody" class="px-3.5 pb-3.5 pt-2 border-t border-slate-800/80 space-y-2 text-[11px]">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-1.5 bg-[#b64d38] inline-block shrink-0"></span>
+            <span class="text-slate-200">Jalur Terpilih Dijkstra</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-1 bg-[#65736a] inline-block shrink-0"></span>
+            <span class="text-slate-300">Satu Arah (<code class="font-mono text-sky-300">oneway: yes</code>)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-1 bg-[#a3a89f] inline-block shrink-0"></span>
+            <span class="text-slate-300">Dua Arah (<code class="font-mono text-indigo-300">oneway: no</code>)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="graph-weight-swatch px-1.5 py-0.2 font-mono text-[10px] shrink-0">0,42 km</span>
+            <span class="text-slate-300">Bobot jarak Haversine</span>
+          </div>
+          <div class="flex items-center justify-between pt-1 border-t border-slate-800/80">
+            <span class="flex items-center gap-1.5 text-slate-300">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#26362f] inline-block"></span>
+              Titik Awal
+            </span>
+            <span class="flex items-center gap-1.5 text-slate-300">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#b64d38] inline-block"></span>
+              Tujuan / Sorot
+            </span>
+          </div>
+          <p class="text-[10px] text-slate-400 pt-1 border-t border-slate-800/80 leading-relaxed">
+            Geser atau zoom graf · Klik simpul untuk info.
+          </p>
+        </div>
+      </div>
+
+      <!-- Floating Node Inspector Card (Appears on Node Click) -->
+      <div id="nodeInspectorCard" class="hidden absolute bottom-16 left-3 z-30 w-76 max-w-[calc(100vw-24px)] bg-[#111827]/95 backdrop-blur-md border border-slate-700 rounded-xl p-3.5 shadow-2xl space-y-2.5">
+        <div class="flex items-start justify-between gap-2 border-b border-slate-800 pb-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="inspectorNodeId" class="font-mono font-bold text-sm text-slate-50">A</span>
+              <span id="inspectorNodeCoords" class="font-mono text-[10px] text-slate-400">104.73220, -2.98850</span>
+            </div>
+            <p id="inspectorNodeLandmark" class="text-xs font-medium text-sky-300 mt-0.5"></p>
+          </div>
+          <button id="closeInspectorBtn" type="button" class="text-slate-400 hover:text-slate-100 p-1 rounded-lg hover:bg-slate-800 transition" aria-label="Tutup info simpul">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-[11px] font-mono">
+          <div class="bg-[#0b0f19] border border-slate-800 rounded-lg px-2.5 py-1.5">
+            <span class="text-slate-400">In-Degree:</span>
+            <span id="inspectorInDeg" class="text-sky-400 font-semibold ml-1">0</span>
+          </div>
+          <div class="bg-[#0b0f19] border border-slate-800 rounded-lg px-2.5 py-1.5">
+            <span class="text-slate-400">Out-Degree:</span>
+            <span id="inspectorOutDeg" class="text-indigo-400 font-semibold ml-1">0</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Ruas Jalan Terhubung</p>
+          <div id="inspectorRoadsList" class="flex flex-wrap gap-1 max-h-20 overflow-y-auto"></div>
+        </div>
+
+        <p class="pt-1 border-t border-slate-800 text-[10px] text-slate-400">
+          Titik rute tetap: UNSRI Bukit Besar dan RSMH.
+        </p>
+      </div>
+
+      <!-- Bottom-Left Quick Focus Controls -->
+      <div class="absolute bottom-4 left-3 z-20 flex flex-wrap items-center gap-2">
+        <button id="fitRouteBoundsBtn" type="button" class="px-3 py-2 rounded-xl bg-[#111827]/95 hover:bg-slate-800 border border-slate-700/90 text-xs font-medium text-slate-200 shadow-lg flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+          </svg>
+          Fokus Rute
+        </button>
+
+        <button id="resetViewBtn" type="button" class="px-3 py-2 rounded-xl bg-[#111827]/95 hover:bg-slate-800 border border-slate-700/90 text-xs font-medium text-slate-200 shadow-lg flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          Reset Tampilan
+        </button>
+
+      </div>
+
+      <!-- Bottom-Right Zoom Controls -->
+      <div class="absolute bottom-4 right-3 z-20 flex items-center bg-[#111827]/95 backdrop-blur-md border border-slate-700/90 rounded-xl shadow-xl overflow-hidden">
+        <button id="zoomOutBtn" type="button" class="px-3 py-2 text-slate-200 hover:bg-slate-800 hover:text-sky-400 transition font-bold text-sm" aria-label="Perkecil (Zoom Out)">−</button>
+        <span id="zoomPercentLabel" class="px-2.5 py-2 font-mono text-[11px] text-slate-300 border-x border-slate-800 min-w-[52px] text-center">100%</span>
+        <button id="zoomInBtn" type="button" class="px-3 py-2 text-slate-200 hover:bg-slate-800 hover:text-sky-400 transition font-bold text-sm" aria-label="Perbesar (Zoom In)">+</button>
+      </div>
+
+      <!-- Toast Notification (Bottom Center-Right, Zero Red) -->
+      <div id="toastNotification" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-300 fixed bottom-16 right-4 z-50 max-w-sm bg-[#111827] border border-sky-500/40 text-slate-100 px-4 py-3 rounded-xl shadow-2xl flex items-start gap-2.5 text-xs">
+        <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400 mt-1 shrink-0"></span>
+        <div id="toastMessage" class="leading-relaxed"></div>
+      </div>
+    </main>
+  </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

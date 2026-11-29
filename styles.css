@@ -1,0 +1,600 @@
+:root {
+  color-scheme: light;
+  --paper: #f0efe8;
+  --surface: #faf9f4;
+  --surface-raised: #f5f3ec;
+  --surface-muted: #e8e7df;
+  --ink: #26362f;
+  --muted: #68736c;
+  --line: #d3d4ca;
+  --accent: #b64d38;
+  --accent-dark: #8d3526;
+  --accent-soft: #f3e5df;
+  --graph-paper: #f5f4ed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+
+body {
+  font-size: 14px;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.font-mono,
+code,
+pre {
+  font-family: "JetBrains Mono", monospace;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+select,
+input {
+  color: var(--ink);
+}
+
+button {
+  cursor: pointer;
+  transition-duration: 180ms !important;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--surface);
+  background: var(--accent);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5c7bd;
+  border: 2px solid var(--paper);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a9ada2;
+}
+
+#appShell {
+  background: var(--paper);
+}
+
+#sidebarPanel {
+  background: var(--surface);
+  border-color: var(--line);
+  transition-duration: 180ms !important;
+}
+
+#sidebarPanel > div:first-child {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+#sidebarPanel h1,
+#appShell > header h1 {
+  color: var(--ink) !important;
+}
+
+#sidebarPanel [class*="text-slate-50"],
+#sidebarPanel [class*="text-slate-100"],
+#sidebarPanel [class*="text-slate-200"],
+#appShell > header [class*="text-slate-50"],
+#appShell > header [class*="text-slate-100"] {
+  color: var(--ink) !important;
+}
+
+#sidebarPanel [class*="text-slate-300"],
+#sidebarPanel [class*="text-slate-400"],
+#sidebarPanel [class*="text-slate-500"],
+#appShell > header [class*="text-slate-300"],
+#appShell > header [class*="text-slate-400"],
+#appShell > header [class*="text-slate-500"] {
+  color: var(--muted) !important;
+}
+
+#sidebarPanel [class*="text-emerald-"],
+#sidebarPanel [class*="text-sky-"],
+#sidebarPanel [class*="text-indigo-"],
+#sidebarPanel [class*="text-amber-"] {
+  color: var(--accent-dark) !important;
+}
+
+#sidebarPanel [class*="border-slate-"] {
+  border-color: var(--line) !important;
+}
+
+#sidebarPanel nav {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+#sidebarPanel nav .tab-btn {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+#sidebarPanel nav .tab-btn:not(.active-tab) {
+  color: var(--muted) !important;
+}
+
+#sidebarPanel nav .tab-btn:hover {
+  color: var(--ink) !important;
+  background: var(--surface-muted) !important;
+}
+
+#sidebarPanel nav .tab-btn.active-tab {
+  color: var(--accent-dark) !important;
+  background: transparent !important;
+  border-color: var(--accent) !important;
+  border-bottom-width: 2px;
+}
+
+#tabContentContainer {
+  padding: 1.15rem 1.25rem 1.5rem;
+  scrollbar-color: #c5c7bd transparent;
+}
+
+#tabContentContainer [class*="bg-[#"] {
+  background-color: transparent !important;
+}
+
+#tabContentContainer [class*="bg-slate-"] {
+  background-color: var(--surface-muted) !important;
+}
+
+#tabContentContainer [class*="bg-emerald-"],
+#tabContentContainer [class*="bg-sky-"],
+#tabContentContainer [class*="bg-indigo-"],
+#tabContentContainer [class*="bg-amber-"] {
+  background-color: var(--accent-soft) !important;
+}
+
+#tabContentContainer [class*="border-slate-"],
+#tabContentContainer [class*="border-emerald-"],
+#tabContentContainer [class*="border-sky-"],
+#tabContentContainer [class*="border-indigo-"],
+#tabContentContainer [class*="border-amber-"] {
+  border-color: var(--line) !important;
+}
+
+#tabContentContainer [class*="text-slate-50"],
+#tabContentContainer [class*="text-slate-100"],
+#tabContentContainer [class*="text-slate-200"] {
+  color: var(--ink) !important;
+}
+
+#tabContentContainer [class*="text-slate-300"],
+#tabContentContainer [class*="text-slate-400"],
+#tabContentContainer [class*="text-slate-500"],
+#tabContentContainer [class*="text-slate-600"] {
+  color: var(--muted) !important;
+}
+
+#tabContentContainer [class*="text-emerald-"],
+#tabContentContainer [class*="text-sky-"],
+#tabContentContainer [class*="text-indigo-"],
+#tabContentContainer [class*="text-amber-"] {
+  color: var(--accent-dark) !important;
+}
+
+#tabContentContainer .tab-panel > [class*="bg-[#"] {
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  padding: 0 0 1rem !important;
+  box-shadow: none !important;
+}
+
+#tabContentContainer .tab-panel > [class*="bg-[#"]:last-child {
+  border-bottom: 0 !important;
+}
+
+#tabContentContainer .tab-panel > div > [class*="rounded"] {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+#routeMetrics {
+  align-items: stretch;
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1rem;
+}
+
+#routeMetrics > div {
+  min-width: 0;
+  border: 0 !important;
+  border-left: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  padding: 0.15rem 0.65rem !important;
+  box-shadow: none !important;
+}
+
+#routeMetrics > div:first-child {
+  border-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+#routeMetrics > div > p:nth-child(2) {
+  font-size: 1rem;
+}
+
+#routeChoicesBox > div:first-child,
+#condensedRoadBox > div:first-child {
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+#routeChoicesContainer > button,
+#routeStepsContainer > .route-step-card,
+#tabContentContainer button:not(.tab-btn) {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  transition-duration: 180ms !important;
+}
+
+#routeChoicesContainer > button[aria-pressed="true"] {
+  border-left: 3px solid var(--accent) !important;
+}
+
+#routeStepsContainer > .route-step-card {
+  border-width: 0 0 1px !important;
+  border-color: var(--line) !important;
+  padding-left: 0.15rem;
+  padding-right: 0.15rem;
+}
+
+#tabContentContainer input,
+#tabContentContainer select {
+  min-height: 2.45rem;
+  background-color: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+  border-radius: 2px !important;
+}
+
+#tabContentContainer input::placeholder {
+  color: #858c84;
+}
+
+#tabContentContainer button:hover:not(:disabled) {
+  border-color: #aeb2a8 !important;
+}
+
+#canvasContainer {
+  background: var(--graph-paper);
+}
+
+#graphSvg {
+  display: block;
+  background: var(--graph-paper);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.graph-node-group {
+  cursor: pointer;
+}
+
+.graph-node-group:hover .node-core-circle {
+  filter: none;
+  stroke: var(--accent) !important;
+}
+
+#weightBadgeLayer rect {
+  rx: 2px;
+}
+
+#weightBadgeLayer text {
+  font-family: "JetBrains Mono", monospace !important;
+}
+
+#routeLayer path,
+#highlightLayer path {
+  filter: none !important;
+  animation: none !important;
+}
+
+.route-flow-dash,
+.beacon-ring {
+  display: none !important;
+}
+
+#graphToolbar > div,
+#graphLegendPanel,
+#nodeInspectorCard,
+#canvasContainer > .absolute.bottom-4 > button,
+#canvasContainer > .absolute.bottom-4.right-3 {
+  background-color: var(--surface) !important;
+  border-color: var(--line) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 2px 8px rgb(38 54 47 / 8%) !important;
+  backdrop-filter: none !important;
+}
+
+#nodeInspectorCard [class*="bg-[#"],
+#nodeInspectorCard [class*="bg-slate-"] {
+  background-color: var(--surface-raised) !important;
+}
+
+#graphLegendPanel .graph-weight-swatch {
+  border: 1px solid #65736a;
+  background-color: #f7f6f0 !important;
+  border-radius: 2px !important;
+  color: var(--ink) !important;
+}
+
+#graphToolbar button,
+#graphLegendPanel button,
+#nodeInspectorCard button,
+#canvasContainer > .absolute.bottom-4 button,
+#zoomInBtn,
+#zoomOutBtn {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  transition-duration: 180ms !important;
+}
+
+#graphToolbar [class*="bg-sky-"],
+#graphToolbar [class*="bg-indigo-"] {
+  background: var(--accent-soft) !important;
+  border-color: #d9b7ac !important;
+  color: var(--accent-dark) !important;
+}
+
+#graphToolbar [class*="text-slate-200"],
+#graphLegendPanel [class*="text-slate-100"],
+#graphLegendPanel [class*="text-slate-200"],
+#nodeInspectorCard [class*="text-slate-50"],
+#nodeInspectorCard [class*="text-slate-200"] {
+  color: var(--ink) !important;
+}
+
+#graphToolbar [class*="text-slate-300"],
+#graphToolbar [class*="text-slate-400"],
+#graphToolbar [class*="text-slate-500"],
+#graphLegendPanel [class*="text-slate-300"],
+#graphLegendPanel [class*="text-slate-400"],
+#graphLegendPanel [class*="text-slate-500"],
+#nodeInspectorCard [class*="text-slate-300"],
+#nodeInspectorCard [class*="text-slate-400"] {
+  color: var(--muted) !important;
+}
+
+#canvasContainer [class*="text-slate-50"],
+#canvasContainer [class*="text-slate-100"],
+#canvasContainer [class*="text-slate-200"] {
+  color: var(--ink) !important;
+}
+
+#canvasContainer [class*="text-slate-300"],
+#canvasContainer [class*="text-slate-400"],
+#canvasContainer [class*="text-slate-500"] {
+  color: var(--muted) !important;
+}
+
+#graphToolbar [class*="text-emerald-"],
+#graphToolbar [class*="text-sky-"],
+#graphToolbar [class*="text-indigo-"],
+#graphLegendPanel [class*="text-emerald-"],
+#graphLegendPanel [class*="text-sky-"],
+#graphLegendPanel [class*="text-indigo-"],
+#nodeInspectorCard [class*="text-sky-"],
+#canvasContainer [class*="text-emerald-"],
+#canvasContainer [class*="text-sky-"],
+#canvasContainer [class*="text-indigo-"],
+#canvasContainer [class*="text-amber-"] {
+  color: var(--accent-dark) !important;
+}
+
+#graphLegendPanel [class*="border-slate-"],
+#nodeInspectorCard [class*="border-slate-"] {
+  border-color: var(--line) !important;
+}
+
+#toastNotification {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 4px 16px rgb(38 54 47 / 12%) !important;
+}
+
+#toastNotification [class*="bg-emerald-"],
+#toastNotification [class*="bg-sky-"],
+#toastNotification [class*="bg-amber-"] {
+  background-color: var(--accent) !important;
+}
+
+#toastNotification [class*="text-slate-100"],
+#toastNotification [class*="text-slate-200"] {
+  color: var(--ink) !important;
+}
+
+@media (max-width: 1023px) {
+  #appShell {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  #sidebarPanel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: 0 0 56dvh;
+    height: 56dvh;
+    max-height: 56dvh;
+  }
+
+  #tabContentContainer {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.9rem 1rem 1.2rem;
+  }
+
+  #canvasContainer {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: 0;
+    flex: 1 1 0;
+  }
+
+  #appShell > header {
+    background: var(--surface) !important;
+    border-color: var(--line) !important;
+  }
+
+  #mobileDrawerToggle {
+    color: var(--accent-dark) !important;
+    background: var(--surface-muted) !important;
+    border-color: var(--line) !important;
+    border-radius: 2px !important;
+  }
+
+  #graphToolbar {
+    top: 0.5rem;
+    left: 0.5rem;
+    right: 11rem;
+    max-width: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  #graphToolbar > div:first-child {
+    max-width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  #graphToolbar > div:first-child button {
+    padding: 0.35rem 0.45rem;
+  }
+
+  #graphToolbar > div:first-child button span {
+    display: none;
+  }
+
+  #graphToolbar > div:nth-child(2) {
+    gap: 0.4rem;
+    padding: 0.35rem 0.5rem;
+  }
+
+  #graphToolbar > div:nth-child(2) > span:nth-child(2),
+  #graphToolbar > div:nth-child(2) > span:last-child {
+    display: none;
+  }
+
+  #graphLegendPanel {
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 10.5rem;
+    max-width: calc(100% - 1rem);
+  }
+
+  #legendPanelBody {
+    max-height: 28dvh;
+    overflow-y: auto;
+  }
+
+  #nodeInspectorCard {
+    left: 0.5rem;
+    bottom: 3.75rem;
+    max-height: 45%;
+    overflow-y: auto;
+  }
+
+  #canvasContainer > .absolute.bottom-4.left-3 {
+    left: 0.5rem;
+    bottom: 0.5rem;
+    gap: 0.35rem;
+  }
+
+  #canvasContainer > .absolute.bottom-4.right-3 {
+    right: 0.5rem;
+    bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #routeMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0.7rem;
+  }
+
+  #routeMetrics > div:first-child {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--line) !important;
+    padding-bottom: 0.6rem !important;
+  }
+
+  #routeMetrics > div:nth-child(2) {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  #graphToolbar {
+    right: 10rem;
+  }
+
+  #graphLegendPanel {
+    width: 9.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
